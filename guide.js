@@ -53,6 +53,8 @@
      ======================================================================= */
   var STAT = {
     /* ---------- Snezhnaya / Stellar ---------- */
+    "Anastasya": { atk: [2000, 2400], cr: [50, 65], cd: [180, 230], n: "2,000 ATK caps her teamwide Stellar base DMG bonus. 4pc Epochal Advent adds up to +40% CRIT Rate in combat, so 50–65% on the screen is plenty; skip Cryo DMG% goblets." },
+    "Danica": { atk: [2200, 3200], n: "Hit her ER target first so Royal Guard Burst stays up every loop, then stack ATK% everywhere (2,000 caps her Stellar passive; 4,000 caps her Burst ATK buff). No CRIT needed unless carrying Favonius." },
     "Mitya": { em: [450, 750], cr: [55, 70], cd: [140, 200], n: "He scales on Elemental Mastery, not ATK or Electro DMG%. 4pc Disenchantment adds +16% CRIT Rate on top of the number you see." },
     "Valeriy": { atk: [2000, 2500], n: "His shield scales on ATK, not HP. CRIT Rate (40–50%) only matters if he carries a Favonius weapon." },
     "Vesna": { atk: [2000, 2400], cr: [60, 75], cd: [140, 200], n: "2,000 ATK caps her party Stellar Swirl bonus; ATK past that is still personal damage. An Anemo DMG goblet does nothing for her." },
@@ -343,6 +345,7 @@
     "Varesa": { p: 5, a: "E P CA P E P Q", t: 9, noNA: 1, d: "Skill dash → plunge; Charged Attack leaps → plunge again. At full Nightsoul she enters Fiery Passion: plunge once more, then press Burst for the cheap, strong version." },
     "Flins": { p: 5, a: "E E→Q N×4 E→Q", t: 10, d: "Skill enters his spear form. Inside it, pressing E again is Northland Spearstorm, which makes the next Burst very cheap — chain Spearstorm → Burst, with Normal Attacks in between." },
     "Ineffa": { p: 1.5, a: "E Q", t: 2.5, up: 20, d: "Skill summons Birgitta: a shield plus off-field Electro hits that keep Lunar-Charged going. The Burst summons her again." },
+    "Danica": { p: 1.4, a: "E Q", t: 2.5, up: 18, d: "Skill drops the Anchor (shredding Electro and Cryo RES and keeping a Shield active), then Burst in Royal Guard style grants a huge party ATK buff for 15–18s." },
     "Mitya": { p: 5, a: "E N_/_CA Q", t: 10,
       alt: { p: 2.1, a: "E Q", t: 3, d: "Skill and Burst, then swap out. As a Linchpin he keeps Stellar-Conduct switched on for whoever carries." },
       d: "Skill him in, then spend his Gradient Beacons — Detection Core in the Steady state, Gradient Detonation in the Overload state. Burst when it is up, and keep a Polestar Field alive under your feet." },
@@ -368,6 +371,9 @@
     "Escoffier": { p: 1.7, a: "E Q", t: 2.5, up: 20, d: "Her cooking mek fires Cryo off-field and her passive shreds Cryo and Hydro RES; the Burst heals the team." },
     "Skirk": { p: 5, a: "E Q N×5_×3", t: 10, d: "Tap Skill to enter Seven-Phase Flash and press Burst inside it (it absorbs Void Rifts for stronger hits), then 5-hit Normal Attack strings. Keep enemies Frozen." },
     "Citlali": { p: 3, a: "E Q", t: 2.5, up: 20, d: "Skill gives the shield and summons Itzpapa. Whenever the team triggers Melt or Frozen, enemies lose Pyro and Hydro RES. The Burst is extra Cryo damage." },
+    "Anastasya": { p: 5, a: "hE Q N×5_×3", t: 10,
+      alt: { p: 2.2, a: "E Q", t: 2.5, up: 18, d: "Tap Skill (Blessing of Love) to deploy the Palestar Crown off-field and Burst before swapping — amplifies party Stellar Glimmer CRIT DMG without taking field time." },
+      d: "Hold Skill (Blessing of Honor) to draw her Blessed Spear, cast Burst when ready, then sweep through her Spear strings while teammates feed Stellar-Conduct or Stellar Swirl." },
     "Odette": { p: 2, a: "E Q", t: 2.5, d: "Skill and Burst put her Cryo on the field from off-field — the Cryo half of Stellar-Conduct and Stellar Swirl — together with her Stellar Glimmer buff." },
     "Sandrone": { p: 5, a: "E Q CA×6", t: 10, noNA: 1, d: "Skill and Burst, then hold the field with Charged Attacks — the ones through Fagio are her damage. She needs Electro on the enemy to make Stellar-Conduct." },
     "Traveler (Cryo)": { p: 5, a: "E N→CA_×4 Q", t: 8,
@@ -431,6 +437,28 @@
 
   /* team-specific advice for the lineups the builder offers as presets */
   var TEAM_NOTES = [
+    { team: ["Anastasya", "Danica", "Yae Miko", "Odette"], notes: [
+      "Danica's Anchor converts Superconduct into Stellar-Conduct and shreds both Cryo and Electro RES — place it first alongside Yae Miko's Sesshou Sakura turrets.",
+      "Odette reinforces Cryo application and stacks extra Stellar Glimmer amplification before Anastasya holds Skill (Blessing of Honor) to carry.",
+      "Build 2,000+ ATK on Anastasya and Danica alike, and keep ATK% goblets rather than elemental DMG%."
+    ] },
+    { team: ["Anastasya", "Danica", "Mitya", "Odette"], notes: [
+      "Let Danica and Odette establish the Anchor, shield, Royal Guard ATK buff, and Cryo aura before bringing in the carries.",
+      "If Anastasya carries in Honor mode, tap Skill/Burst with Mitya first so his Polestar Field upgrades Radiance states; or reverse it by tapping Love Skill on Anastasya and letting Mitya drive."
+    ] },
+    { team: ["Anastasya", "Danica", "Fischl", "Sucrose"], notes: [
+      "Oz is essential here: Fischl drops Danica's Energy Recharge needs sharply while guaranteeing permanent Electro uptime for Stellar-Conduct.",
+      "Sucrose goes right before Anastasya so her Viridescent Venerer Cryo/Electro shred and EM share cover Honor spear combos.",
+      "Only the two 7.3 banner 5★s are needed — zero extra limited 5★ teammates required."
+    ] },
+    { team: ["Sandrone", "Anastasya", "Danica", "Yae Miko"], notes: [
+      "Tap Skill on Anastasya (Blessing of Love) rather than holding it — Palestar Crown stays off-field to amplify Stellar Glimmer CRIT DMG for Sandrone.",
+      "Danica handles Shielding, Electro & Cryo RES shred, and Burst ATK buffing in a single slot while Yae keeps Electro flowing."
+    ] },
+    { team: ["Vesna", "Anastasya", "Odette", "Vodyanitsa"], notes: [
+      "Both Anastasya (tap Skill — Blessing of Love) and Odette keep relentless off-field Cryo on enemies so every Vesna Swirl becomes Stellar Swirl.",
+      "Vodyanitsa heals through sustained fights, buffs ATK, and shreds Anemo RES whenever Vesna's Stellar Vortex is active."
+    ] },
     { team: ["Mitya", "Valeriy", "Odette", "Sucrose"], notes: [
       "Stellar-Conduct needs Cryo AND Electro on the enemy. Odette is your only Cryo — never skip her step, and use her Skill again the moment it is back.",
       "Mitya scales on Elemental Mastery, so Sucrose goes right before him: her EM share only lasts 8s.",
@@ -491,7 +519,7 @@
   function teamKey(team) { return team.slice().sort().join("|"); }
   TEAM_NOTES.forEach(function (t) { TEAM_INDEX[teamKey(t.team)] = t; });
 
-  /* beginner-friendly lineups the builder shows next to the 7.2 presets */
+  /* beginner-friendly lineups the builder shows next to the 7.3 presets */
   var STARTERS = [
     { name: "Starter · National (all 4★)", team: ["Xiangling", "Xingqiu", "Bennett", "Sucrose"], starter: true,
       why: "The classic first real team: every piece is a 4★ and Xiangling is free. It teaches the one rule every rotation follows — buff first, then damage." },

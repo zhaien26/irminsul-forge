@@ -7,7 +7,7 @@
      and caching), making switching between Roster / Team Builder / Tracker
      near-instant without re-parsing or re-downloading 2.2 MB of scripts.
    ========================================================================== */
-var VERSION = "20261115";
+var VERSION = "20261216";
 var CACHE = "irminsul-forge-" + VERSION;
 var FILES = [
   "./", "index.html", "builder.html", "tracker.html",

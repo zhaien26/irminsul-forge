@@ -56,7 +56,7 @@
     if (!box) return;
     var team = st.team.filter(Boolean);
     if (team.length < 2) {
-      box.innerHTML = '<p class="dim" style="margin:0">Fill at least 2 slots (or load a 7.2 preset below) to view resonance, Stellar/Lunar engine status, and role coverage at a glance.</p>';
+      box.innerHTML = '<p class="dim" style="margin:0">Fill at least 2 slots (or load a 7.3 preset below) to view resonance, Stellar/Lunar engine status, and role coverage at a glance.</p>';
       return;
     }
     var e = els();
@@ -138,7 +138,7 @@
       .filter(function (k) { return has(k.split(":")[0]); }).map(function (k) { return k.split(":")[1]; });
     out.push(["Stellar engine",
       sc ? "<b class=\"good\">on</b> — " + (linch ? "a Linchpin (" + esc(team.filter(function (n) { return tags(n).indexOf("linchpin") >= 0; }).join(", ")) + ") is on the team" : "") + ", so Cryo + Electro becomes Stellar-Conduct."
-        : (cryo && electro ? '<b class="bad">off</b> — you have Cryo and Electro but no <b>Stellar Linchpin</b> (Sandrone, Odette, Cryo Traveler, Mitya). You will only get plain Superconduct.'
+        : (cryo && electro ? '<b class="bad">off</b> — you have Cryo and Electro but no <b>Stellar Linchpin</b> (Anastasya, Danica, Sandrone, Odette, Mitya, Cryo Traveler). You will only get plain Superconduct.'
           : '<span class="dim">no Cryo + Electro pair, so nothing to convert</span>'), sc ? "good" : (cryo && electro ? "bad" : "")]);
     out.push(["Stellar Swirl", sw ? '<b class="good">available</b> — Anemo + Cryo with an enabler; keep a Polestar Field up for the buff.'
       : '<span class="dim">needs Anemo + Cryo and a Linchpin / swirl enabler</span>', sw ? "good" : ""]);

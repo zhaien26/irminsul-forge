@@ -1,7 +1,7 @@
 {
   "name": "Irminsul Forge",
   "short_name": "Irminsul Forge",
-  "description": "Genshin Impact 7.2 Astral Codex: builds and stat targets for 123 characters, a team builder with step-by-step rotations, and a Tracking Center.",
+  "description": "Genshin Impact 7.3 Astral Codex: builds and stat targets for 125 characters, a team builder with step-by-step rotations, and a Tracking Center.",
   "lang": "en",
   "start_url": "index.html",
   "scope": "./",

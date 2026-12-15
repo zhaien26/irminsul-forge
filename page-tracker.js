@@ -1,6 +1,6 @@
 /* ==========================================================================
    Tracking Center page logic (Astral Layout 2 + Performance Optimized).
-   - Picker list caches all 123 DOM nodes once so search/filter never re-decodes portraits.
+   - Picker list caches all 125 DOM nodes once so search/filter never re-decodes portraits.
    - Shared consolidated pool computed once per render pass across stats/farm/shop.
    ========================================================================== */
 (function () {
@@ -174,7 +174,7 @@
       '<div class="sub">' + UI.elTag(c) + ' <span class="dim">·</span> ' + esc(c.w) + " <span class=\"dim\">·</span> " + esc(c.role || "") + "</div>" +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;align-items:center">' + statusBadge(p) +
       (s === "progress" || s === "new" || s === "ready" ? '<span class="badge plain">' + esc(F.fmtWeeks(p.eta.weeks)) + "</span>" : "") +
-      (c.ver === "7.2" ? '<span class="badge gold">new 7.2</span>' : "") +
+      (c.ver === D.version ? '<span class="badge gold">new ' + esc(D.version) + '</span>' : "") +
       "</div></div>" +
       '<div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">' + prioSelect(p) +
       '<button class="xbtn" data-act="untrack" data-name="' + esc(p.name) + '" title="Stop tracking (keeps nothing)">✕</button></div>' +
@@ -249,8 +249,8 @@
     var rows = visiblePlans();
     if (!UI.tracked().length) {
       box.innerHTML = '<div class="empty"><h3>Nothing tracked yet</h3><p>Tick anyone in the <b>Select</b> list — a character you own, ' +
-        "the 7.2 banner kids, whoever you are building. Their card appears here with level, talents and exactly what they still owe.</p>" +
-        '<p style="margin-top:12px"><button class="btn gold" data-bulk="new">＋ Track everyone new in 7.2</button></p></div>';
+        "the 7.3 banner leads (Anastasya &amp; Danica), whoever you are building. Their card appears here with level, talents and exactly what they still owe.</p>" +
+        '<p style="margin-top:12px"><button class="btn gold" data-bulk="new">＋ Track everyone new in 7.3</button></p></div>';
       return;
     }
     if (!rows.length) {
@@ -555,7 +555,7 @@
       var feat = UI.featured();
       var added = feat.filter(function (n) { return !UI.isTracked(n); });
       added.forEach(function (n) { UI.add(n); });
-      UI.toast(added.length ? "Tracking " + added.length + " of the 7.2 marquee characters" : "Already tracking all " + feat.length + " featured characters", added.length ? "" : "warn");
+      UI.toast(added.length ? "Tracking " + added.length + " of the 7.3 marquee characters" : "Already tracking all " + feat.length + " featured characters", added.length ? "" : "warn");
     } else if (what === "none") {
       var n = UI.tracked().length;
       watch.chars = {}; UI.changed();
@@ -589,8 +589,8 @@
       from.split(",").map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (n) { if (F.byName(n)) UI.add(n); });
       UI.toast("Tracking your team from the share link");
     } else {
-      D.chars.filter(function (c) { return c.ver === "7.2"; }).slice(0, 4).forEach(function (c) { UI.add(c.n); });
-      UI.toast("Added the 7.2 headline characters — tick more on the left");
+      D.chars.filter(function (c) { return c.ver === D.version; }).slice(0, 4).forEach(function (c) { UI.add(c.n); });
+      UI.toast("Added the 7.3 headline characters — tick more on the left");
     }
     renderAll();
   });

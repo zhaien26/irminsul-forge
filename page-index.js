@@ -1,6 +1,6 @@
 /* ==========================================================================
    Roster & builds page (Astral Layout 2 · Bento Showcase + Spotlight Modal).
-   Optimized with DOM card reuse + precomputed search index so filtering 123
+   Optimized with DOM card reuse + precomputed search index so filtering 125
    characters and toggling track states never re-decodes character portraits.
    ========================================================================== */
 (function () {
@@ -61,7 +61,7 @@
       '<div class="toprow">' + UI.avatar(c.n, 52) +
       '<div class="meta"><h3><span>' + esc(c.n) + "</span>" + UI.stars(c.r) + "</h3>" +
       '<div class="sub" style="font-size:11.5px;margin-top:2px">' + UI.elTag(c) + ' <span class="dim">·</span> ' + esc(c.w) +
-      (c.ver === D.version ? ' <span class="badge gold" style="font-size:9.5px;padding:2px 6px">7.2</span>' : "") + "</div>" +
+      (c.ver === D.version ? ' <span class="badge gold" style="font-size:9.5px;padding:2px 6px">' + esc(D.version) + '</span>' : "") + "</div>" +
       "</div></div>" +
       '<div class="role">' + esc(c.role || "") + "</div>" +
       '<div class="foot">' +
@@ -117,7 +117,7 @@
       _emptyNode.className = "empty";
       _emptyNode.style.gridColumn = "1/-1";
       _emptyNode.hidden = true;
-      _emptyNode.innerHTML = "<h3>Nobody matches</h3><p>Clear a filter or two — the roster is 123 deep.</p>";
+      _emptyNode.innerHTML = "<h3>Nobody matches</h3><p>Clear a filter or two — the roster is " + D.chars.length + " deep.</p>";
       frag.appendChild(_emptyNode);
       grid.appendChild(frag);
     }
@@ -271,26 +271,26 @@
 
   /* ---------- patch brief ---------- */
   var BRIEF = [
-    { h: "The engines 7.2 is built around", ul: [
-      "<b>Stellar-Conduct</b> (Cryo + Electro) replaces Superconduct only with a <b>Stellar Linchpin</b> on the team: Sandrone, Odette, Cryo Traveler — and now <b>Mitya</b>.",
-      "<b>Stellar Swirl</b> (Cryo + Anemo) needs the same enabler and erupts for AoE Cryo; re-triggering raises its level.",
-      "<b>Radiance states</b> upgrade certain talents and constellations inside a Polestar Field (Yae Miko, Qiqi, Diona, Wriothesley, Cyno, Mizuki).",
-      "<b>Lunar reactions</b> from Nod-Krai stay alive: Bloom (Lauma/Nefer), Charged (Flins/Ineffa), Crystallize (Zibai/Linnea) — all enabled by Columbina.",
-      "Rule of thumb: Stellar and Lunar damage ignore elemental DMG% goblets. Build ATK%/EM/DEF% goblets."
+    { h: "The engines 7.3 is built around", ul: [
+      "<b>Stellar-Conduct</b> (Cryo + Electro) turns Superconduct into Stellar-Conduct with a <b>Stellar Linchpin</b>: <b>Anastasya (The Tsaritsa)</b>, <b>Danica</b>, Sandrone, Odette, Mitya, or Cryo Traveler.",
+      "<b>Stellar Swirl</b> (Cryo + Anemo) pairs Anastasya &amp; Odette with Vesna for AoE Cryo bursts and Stellar Glimmer amplification.",
+      "<b>Dual-form Tsaritsa</b>: Hold Skill (Blessing of Honor) switches to her on-field Blessed Spear chain; Tap Skill (Blessing of Love) leaves Palestar Crown off-field.",
+      "<b>Head Maid Danica</b> converts Superconduct cleanly, shreds Cryo/Electro RES, generates a Shield, and buffs party ATK toward 4,000 ATK.",
+      "Rule of thumb: Stellar and Lunar damage ignore elemental DMG% goblets. Build ATK%, EM, or DEF% goblets instead."
     ] },
-    { h: "Banners and new kit", ul: [
-      "<b>Phase 1</b> (Nov 4–24): Mitya 5★ debut, Furina rerun, Valeriy 4★ boosted on both banners.",
-      "<b>Phase 2</b> (Nov 24–Dec 15): Zibai and Linnea double rerun; Starsealed Edict on the Epitome Invocation.",
-      "<b>Natlan Chronicled Wish</b>: Varesa, Chasca, Xilonen, Mualani, Kinich — one designated 5★.",
-      "<b>New map</b>: eastern Snezhnaya (Novokitezhgrad, Wingspan Peak, Old Kitezhgrad), Archon Quest VII V–VI, 560 Primogems, free 4★ event.",
-      "<b>New boss</b>: Wavebinder — the source of Mitya's ascension material."
+    { h: "Banners and new kits", ul: [
+      "<b>Phase 1</b> (Dec 16–Jan 5): <b>Anastasya</b> (5★ Cryo Bow, <i>Darkest Night Turns to Dawn</i>) &amp; <b>Danica</b> (5★ Electro Claymore, <i>In the Pale Star's Service</i>).",
+      "<b>Epitome Invocation</b>: Signature 5★ weapons <b>Silverdawn</b> (Bow) and <b>Torrents of Spring</b> (Claymore), plus free R5 event claymore <b>Blazing Lionfang</b>.",
+      "<b>Phase 2</b> (Jan 5–26): Hexerei double rerun for <b>Varka</b> (Anemo) &amp; <b>Nicole</b> (Pyro).",
+      "<b>New Archon Quest</b>: Confronting Celestia in Version 7.3 “The World She Loves” with Tsaritsa Anastasya.",
+      "<b>Boss drops</b>: Wavebinder (<i>Shattered Stabilizing Anchor</i> for Anastasya) &amp; Chimeric Shellspinner (<i>Damaged Flint</i> for Danica)."
     ] },
     { h: "Sets the patch recommends", ul: [
-      "<b>Disenchantment in Deep Shadow</b> — the default Stellar-Conduct set: +40% reaction DMG, +16% CRIT Rate.",
-      "<b>Heart of the Furnace</b> — party-wide Stellar Glimmer DMG; the support-side set (Odette and friends).",
-      "<b>Scarlet Proof</b> — offensive 7.x reaction set for carries and Anemo drivers such as Vesna.",
-      "<b>Night of the Sky's Unveiling / Silken Moon's Serenade / Aubade of Morningstar and Moon</b> — the Lunar trio.",
-      "<b>A Day Carved From Rising Winds / Celestial Gift</b> — the Hexerei carry and support sets."
+      "<b>Epochal Advent</b> — Anastasya's signature DPS set: +18% ATK, +20% Cryo CRIT Rate rising to +40% on Stellar Glimmer hits.",
+      "<b>Heart of the Furnace</b> — party-wide Stellar Glimmer DMG +50%; ideal for off-field Love Anastasya, support Danica, or Odette.",
+      "<b>Disenchantment in Deep Shadow</b> — Stellar-Conduct DPS (+40% reaction DMG, +16% CRIT Rate) for Mitya, Sandrone, or Honor carry builds.",
+      "<b>Tenacity of the Millelith</b> — off-field party +20% ATK &amp; Shield Strength for Danica's Anchor procs.",
+      "<b>Scarlet Proof / Lunar / Hexerei sets</b> — remain top-in-slot for Vesna, Columbina/Zibai/Nefer/Flins, and Varka/Nicole."
     ] }
   ];
   function renderBrief(open) {

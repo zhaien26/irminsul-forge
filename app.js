@@ -37,7 +37,7 @@
   };
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
-  /* the 7.2 marquee: new this patch, or fronted on the banner art */
+  /* the 7.3 marquee: new this patch, or fronted on the banner art */
   var FEATURED = D.chars.filter(function (c, i) {
     return c.ver === D.version || (c.tags || []).indexOf("new") >= 0 || i < 7;
   }).map(function (c) { return c.n; });

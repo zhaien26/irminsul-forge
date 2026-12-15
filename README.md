@@ -1,6 +1,6 @@
 # Traveler's Guide — Irminsul Forge (Tracking Center edition)
 
-A fan-made Genshin Impact **7.2** planning site: character builds, a team builder, and a new
+A fan-made Genshin Impact **7.3 ("The World She Loves")** planning site: character builds, a team builder, and a
 **Tracking Center** — its own sector where you choose which characters to watch and monitor them.
 
 Built as a successor to *Irminsul Forge 1.0*, keeping its roster, build data and art, and rebuilding
@@ -19,7 +19,7 @@ Here it is a page of its own — `tracker.html` — with four sectors:
 
 | Sector | What it gives you |
 | --- | --- |
-| **Select** (left rail) | Tick anyone in the 123-character roster to track them. Search, filter by element / rarity / role / owned, or bulk-add the 7.2 marquee set. Ticking is *only* about monitoring — it never edits your team. |
+| **Select** (left rail) | Tick anyone in the 125-character roster to track them. Search, filter by element / rarity / role / owned, or bulk-add the 7.3 marquee set. Ticking is *only* about monitoring — it never edits your team. |
 | **Watchlist** (right) | One card per tracked character: level slider + talent steppers, ascension/talent progress bars, readiness ring, Mora still needed, crowns owed, and the **bottleneck** ("*Mask of the Virtuous Doctor is the gate · Weekly boss · 18 wks*"). Expand for per-material `＋/−` counters. Sort by priority / most missing / closest to ready / longest farm; filter by status; flip to a sortable table. |
 | **This week at a glance** | A 7-day strip: talent-book domains are day-locked, so it shows which series your watchlist owes on each day, highlights today, and notes the Monday weekly-boss reset. |
 | **Combined material list** | Every tracked character's remaining needs **merged** — one row per material, with how many characters want it, what you banked, what is missing, how many weeks that takes, and whether it is farmable today. Tabs for *Open today / Day-locked / Weekly & crowns / Banked*, plus copy-to-clipboard and print. |
@@ -40,9 +40,9 @@ Two questions every beginner asks are answered on the pages themselves. Both liv
 **"Who do I press, and in what order?"** — the team builder (`builder.html`) turns any lineup into a
 numbered **rotation guide**: who to swap to, which buttons (`E` Skill, `Q` Burst, `N` Normal Attack…),
 how long each step takes and *why* it sits where it does (long-lasting setup first, short buffs last,
-then the damage dealer). The eight 7.2 presets and three **starter lineups** (National, Hyperbloom,
+then the damage dealer). The thirteen 7.3 presets and three **starter lineups** (National, Hyperbloom,
 Taser — all teachable with 4★ characters) carry hand-written notes; every other combination of the
-123 characters is ordered by the same rules, with warnings for the classic mistakes (Bennett's circle,
+125 characters is ordered by the same rules, with warnings for the classic mistakes (Bennett's circle,
 Swirling the wrong element, two on-field carries, the hungriest Burst). *Copy as text* puts it on the
 clipboard. Each build sheet also shows that character's own part under **In a rotation**.
 
@@ -87,10 +87,10 @@ tracker.html      the Tracking Center described above
 builder.html      4-slot team builder, presets + starter lineups, rotation guide, team stat targets,
                   engine/role analysis, hand-off to the tracker
 app.css           design system (dark ink-blue + gold, as 1.0)
-data.js           7.2 roster, materials, builds, banners, presets, domain schedule
-img.js            base64 icon atlas: 123 portraits, 309 material icons, weapons, sets
+data.js           7.3 roster, materials, builds, banners, presets, domain schedule
+img.js            base64 icon atlas: 125 portraits, 312 material icons, 128 weapons, 37 sets
 forge-core.js     all tracker maths — no DOM, shared by the pages and the tests
-guide.js          stat targets + rotation logic for all 123 characters — no DOM, loaded after forge-core.js
+guide.js          stat targets + rotation logic for all 125 characters — no DOM, loaded after forge-core.js
 app.js            shared UI helpers + watchlist store; sheets, phone Back button, install button
 page-*.js         per-page rendering and events
 manifest.webmanifest  name, colours and icons used when the site is installed to a home screen
@@ -128,7 +128,7 @@ tracker actually render and react to typed-in stats. Its data checks run with pl
 
 ## Notes on the data
 
-Roster, builds and art follow the "Version 7.2 — Hour of Ruin" snapshot from Irminsul Forge 1.0 (123
+Roster, builds and art follow the "Version 7.3 — The World She Loves" snapshot from Irminsul Forge (125
 characters, including beta characters). Talent-book domain days are derived: 24 book series are spread
 over three day-pairs (Mon/Thu, Tue/Fri, Wed/Sat) with Sunday open to all, and weekly-boss loot resets
 Monday — if your server's schedule differs, edit `bookDays` / `weeklyResetDay` in `data.js`.
