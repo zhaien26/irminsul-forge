@@ -531,7 +531,9 @@ details.more[open] > summary::before { transform: rotate(90deg); }
   transition: .15s;
 }
 .preset:hover { border-color: var(--line2); background: rgba(20, 32, 59, 0.8); }
-.preset b { display: block; font-size: 13px; margin-bottom: 7px; color: var(--gold); }
+.preset-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; width: 100%; margin-bottom: 7px; }
+.preset b { display: block; font-size: 13px; margin: 0; color: var(--gold); }
+.preset.budget b { color: var(--ice); }
 .preset.starter b { color: var(--good); }
 .preset p { margin: 7px 0 0; font-size: 12px; color: var(--muted); }
 .two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; align-items: start; }
@@ -789,13 +791,13 @@ nav.top { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right
 
   .search { width: 100%; }
   .search input { flex: 1 1 auto; width: 100%; min-width: 0; }
-  .chiprow, #pEl, .shoptabs {
+  .chiprow, #pEl, #presetChips, .shoptabs {
     display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px;
   }
-  .chiprow::-webkit-scrollbar, #pEl::-webkit-scrollbar, .shoptabs::-webkit-scrollbar { display: none; }
+  .chiprow::-webkit-scrollbar, #pEl::-webkit-scrollbar, #presetChips::-webkit-scrollbar, .shoptabs::-webkit-scrollbar { display: none; }
   .chiprow > .chips { display: contents; }
-  .chiprow .chip, #pEl .chip, .shoptabs > * { flex: 0 0 auto; white-space: nowrap; }
+  .chiprow .chip, #pEl .chip, #presetChips .chip, .shoptabs > * { flex: 0 0 auto; white-space: nowrap; }
   .chiprow .chip[data-f="clear"] { order: -1; }
 
   #roster > .panelhead { display: contents; }

@@ -375,7 +375,9 @@
       alt: { p: 2.2, a: "E Q", t: 2.5, up: 18, d: "Tap Skill (Blessing of Love) to deploy the Palestar Crown off-field and Burst before swapping — amplifies party Stellar Glimmer CRIT DMG without taking field time." },
       d: "Hold Skill (Blessing of Honor) to draw her Blessed Spear, cast Burst when ready, then sweep through her Spear strings while teammates feed Stellar-Conduct or Stellar Swirl." },
     "Odette": { p: 2, a: "E Q", t: 2.5, d: "Skill and Burst put her Cryo on the field from off-field — the Cryo half of Stellar-Conduct and Stellar Swirl — together with her Stellar Glimmer buff." },
-    "Sandrone": { p: 5, a: "E Q CA×6", t: 10, noNA: 1, d: "Skill and Burst, then hold the field with Charged Attacks — the ones through Fagio are her damage. She needs Electro on the enemy to make Stellar-Conduct." },
+    "Sandrone": { p: 5, a: "E Q CA×6", t: 10, noNA: 1,
+      alt: { p: 2.3, a: "E Q", t: 2.5, d: "Skill and Burst, then swap out. As a Stellar Linchpin she keeps Stellar-Conduct active for carries like Wriothesley or Cyno." },
+      d: "Skill and Burst, then hold the field with Charged Attacks — the ones through Fagio are her damage. She needs Electro on the enemy to make Stellar-Conduct." },
     "Traveler (Cryo)": { p: 5, a: "E N→CA_×4 Q", t: 8,
       alt: { p: 2.1, a: "E Q", t: 2.5, d: "Skill for Cryo, Burst when Frostglow is stacked, then swap out. As the free Linchpin they keep Stellar-Conduct switched on." },
       d: "Charged Attack combos build Frostglow stacks; spend them with the Burst. As the free Linchpin they switch on Stellar-Conduct for the team." },
@@ -396,9 +398,9 @@
     "Ifa": { p: 1.7, a: "E N×3 Q", t: 4, vv: 1, drv: 5, d: "Skill lets him hover and fire tonic shots that heal the team; the Burst groups enemies up." },
     "Faruzan": { p: 3.2, a: "Q E Aim", t: 3, up: 12, d: "Her Burst adds Anemo DMG and lowers Anemo RES for 12s. Then Skill and one charged shot to pull enemies in and get energy back. If the Burst is not ready, do the Skill part and move on." },
     "Chasca": { p: 5, a: "E hN×4 Q", t: 10, noNA: 1, d: "Skill mounts her flying gun: HOLD Normal Attack to load six shells (they copy your teammates' Pyro / Hydro / Cryo / Electro), release to fire. Repeat until Nightsoul runs out." },
-    "Mizuki": { p: 4.5, a: "E Q", t: 6, vv: 1, drv: 8, noNA: 1,
-      alt: { p: 3.6, a: "E Q", t: 4, d: "Skill to float through the enemies and Swirl, Burst, then swap to your carry." },
-      d: "Skill puts her in Dreamdrifter: she floats and Swirls non-stop, so just steer her into enemies. The Burst drops snacks that heal or attack." },
+    "Mizuki": { p: 5, a: "E Q", t: 6, vv: 1, drv: 8, noNA: 1,
+      alt: { p: 3.6, a: "E Q", t: 4, d: "Skill to float through enemies and Swirl, Burst, then swap to your main carry." },
+      d: "Skill puts her in Dreamdrifter: she floats and Swirls Cryo/Electro non-stop as an SS Main DPS — just steer through enemies without Normal Attacking." },
     "Varka": { p: 5, a: "E Q N_/_CA", t: 10, d: "Skill and Burst, then hold the field with his attack strings. He wants a second Hexerei teammate for the Secret Rite bonus." },
     "Vesna": { p: 5, a: "E Q N×4_×3", t: 10, d: "She stays on field and Swirls the Cryo your off-fielders apply, turning it into Stellar Swirl. No Cryo on the enemy means no Stellar Swirl — keep it applied." },
     "Prune": { p: 3.6, a: "E Q", t: 2.5, vv: 1, drv: 6, d: "Swirl with Skill and Burst for the Viridescent Venerer shred. She also counts as a Hexerei body for Secret Rite." },
@@ -437,57 +439,50 @@
 
   /* team-specific advice for the lineups the builder offers as presets */
   var TEAM_NOTES = [
-    { team: ["Anastasya", "Danica", "Yae Miko", "Odette"], notes: [
-      "Danica's Anchor converts Superconduct into Stellar-Conduct and shreds both Cryo and Electro RES — place it first alongside Yae Miko's Sesshou Sakura turrets.",
-      "Odette reinforces Cryo application and stacks extra Stellar Glimmer amplification before Anastasya holds Skill (Blessing of Honor) to carry.",
-      "Build 2,000+ ATK on Anastasya and Danica alike, and keep ATK% goblets rather than elemental DMG%."
+    /* ---- 16 Flagship Meta & 7.3 Comps ---- */
+    { team: ["Anastasya", "Odette", "Danica", "Alyosha"], notes: [
+      "Game8's #1 On-Field Tsaritsa comp: drop Danica's Anchor + Burst first for Shield, Cryo/Electro RES shred, and ATK buffing.",
+      "Odette adds Cryo Resonance and Stellar Glimmer amplification, then Alyosha Bursts last to turn on his Stellar buff and healing before Anastasya holds Skill (Blessing of Honor) to carry.",
+      "Build 2,000+ ATK on Anastasya (and aim toward 4,000 ATK on Danica) with ATK% goblets rather than elemental DMG%."
     ] },
-    { team: ["Anastasya", "Danica", "Mitya", "Odette"], notes: [
-      "Let Danica and Odette establish the Anchor, shield, Royal Guard ATK buff, and Cryo aura before bringing in the carries.",
-      "If Anastasya carries in Honor mode, tap Skill/Burst with Mitya first so his Polestar Field upgrades Radiance states; or reverse it by tapping Love Skill on Anastasya and letting Mitya drive."
+    { team: ["Mitya", "Anastasya", "Odette", "Valeriy"], notes: [
+      "Game8's #1 Off-Field Tsaritsa comp: tap Skill on Anastasya (Blessing of Love) + Burst so Palestar Crown stays off-field to buff Stellar CRIT DMG.",
+      "Odette keeps steady Cryo uptime while Valeriy shields and stacks Assault Command right before Mitya enters his Polestar Field."
     ] },
-    { team: ["Anastasya", "Danica", "Fischl", "Sucrose"], notes: [
-      "Oz is essential here: Fischl drops Danica's Energy Recharge needs sharply while guaranteeing permanent Electro uptime for Stellar-Conduct.",
-      "Sucrose goes right before Anastasya so her Viridescent Venerer Cryo/Electro shred and EM share cover Honor spear combos.",
-      "Only the two 7.3 banner 5★s are needed — zero extra limited 5★ teammates required."
+    { team: ["Danica", "Anastasya", "Odette", "Valeriy"], notes: [
+      "In On-Field Cleaner Danica play, tap Skill on Anastasya (Blessing of Love) + Burst first so Palestar Crown buffs from off-field alongside Odette and Valeriy.",
+      "Prefer carrying on the Tsaritsa? Hold Skill on Anastasya instead and let Danica run her Royal Guard Anchor + Burst support rotation."
     ] },
-    { team: ["Sandrone", "Anastasya", "Danica", "Yae Miko"], notes: [
-      "Tap Skill on Anastasya (Blessing of Love) rather than holding it — Palestar Crown stays off-field to amplify Stellar Glimmer CRIT DMG for Sandrone.",
-      "Danica handles Shielding, Electro & Cryo RES shred, and Burst ATK buffing in a single slot while Yae keeps Electro flowing."
+    { team: ["Mitya", "Yae Miko", "Odette", "Valeriy"], notes: [
+      "Game8's #1 7.2 Mitya team: keep Yae Miko's three Sesshou Sakura turrets down and Odette's Cryo active so Stellar-Conduct never drops.",
+      "Valeriy casts Skill → Mortar Fire Charged Attack → Burst right before Mitya takes the field to layer his shield and Assault Command buff.",
+      "Keep Mitya's Polestar Field alive and fight inside it."
+    ] },
+    { team: ["Sandrone", "Yae Miko", "Qiqi", "Nicole"], notes: [
+      "Game8's #1 Sandrone & Qiqi meta team: Yae's turrets and Qiqi's Herald of Frost keep Electro + Cryo applied while Qiqi buffs party Stellar-Conduct DMG.",
+      "Nicole comes last among supports (Skill → Burst) for her Pyro shield and huge flat ATK buff right before Sandrone's Charged Attack chain."
     ] },
     { team: ["Vesna", "Anastasya", "Odette", "Vodyanitsa"], notes: [
       "Both Anastasya (tap Skill — Blessing of Love) and Odette keep relentless off-field Cryo on enemies so every Vesna Swirl becomes Stellar Swirl.",
       "Vodyanitsa heals through sustained fights, buffs ATK, and shreds Anemo RES whenever Vesna's Stellar Vortex is active."
     ] },
-    { team: ["Mitya", "Valeriy", "Odette", "Sucrose"], notes: [
-      "Stellar-Conduct needs Cryo AND Electro on the enemy. Odette is your only Cryo — never skip her step, and use her Skill again the moment it is back.",
-      "Mitya scales on Elemental Mastery, so Sucrose goes right before him: her EM share only lasts 8s.",
-      "Keep Mitya's Polestar Field alive and fight inside it."
+    { team: ["Mizuki", "Odette", "Vodyanitsa", "Faruzan"], notes: [
+      "Mizuki drives in Dreamdrifter stance as an SS-tier Stellar Swirl carry: keep Odette's Cryo active first, always.",
+      "Vodyanitsa shreds Anemo RES while healing and Faruzan adds flat Anemo damage + RES shred right before Mizuki floats through the group.",
+      "Never Normal Attack in Dreamdrifter — steering into enemies triggers Swirls and heals cleanly."
     ] },
-    { team: ["Mitya", "Valeriy", "Diona", "Fischl"], notes: [
-      "Diona is the only Cryo source: fight inside her Burst field (at C6 it also adds +40% Stellar-Conduct DMG).",
-      "Fischl: summon Oz with the Skill one loop and with the Burst the next, so Electro never drops.",
-      "Only Mitya is a 5★ here. Everyone else is cheap to build, so spend your resin on him first."
+    { team: ["Wriothesley", "Yae Miko", "Qiqi", "Sandrone"], notes: [
+      "Game8's top Wriothesley Stellar-Conduct team: Yae Miko + Qiqi set Electro, healing, and Revelation reaction buffs while Sandrone drops E → Q as the Stellar Linchpin.",
+      "Stay inside the field with Wriothesley's enhanced Normal → Charged combos so his punches drain/heal smoothly while proccing Stellar-Conduct."
     ] },
-    { team: ["Sandrone", "Yae Miko", "Odette", "Alyosha"], notes: [
-      "Sandrone's hits only become Stellar-Conduct while Electro is on the enemy — Yae's three turrets must be down before Sandrone starts swinging.",
-      "Alyosha goes last among the supports: his buff starts when he casts his Burst.",
-      "Yae Miko is the main Electro source. Re-plant her turrets the moment they expire."
+    { team: ["Cyno", "Yae Miko", "Odette", "Valeriy"], notes: [
+      "Cyno's Burst runs up to 18s, so place Yae's turrets, Odette's off-field Cryo, and Valeriy's shield/Assault Command right before Q.",
+      "Hit E on Cyno whenever the Endseer eye flashes to maximize Stellar-Conduct damage inside his long field window."
     ] },
-    { team: ["Vesna", "Odette", "Vodyanitsa", "Faruzan"], notes: [
-      "Vesna converts Cryo Swirl into Stellar Swirl, so Cryo must stay on the enemy: Odette first, always.",
-      "Vodyanitsa's Anemo RES shred only works while a Stellar Vortex exists — keep Vesna Swirling Cryo.",
-      "Faruzan is very energy-hungry (240–280% ER before C6). If her Burst is not ready, use her Skill and move on."
-    ] },
-    { team: ["Skirk", "Furina", "Escoffier", "Vodyanitsa"], notes: [
-      "Furina first: her Salon lasts 30s, and the healing from Escoffier and Vodyanitsa is what stacks her Burst's DMG bonus.",
-      "Keep enemies Frozen (Hydro from Furina, Cryo from Skirk and Escoffier). Bosses that cannot be frozen still take the damage, just without the crowd control.",
-      "Skirk uses Serpent's Subtlety instead of Energy, so she never waits on Energy Recharge."
-    ] },
-    { team: ["Nefer", "Lauma", "Columbina", "Sucrose"], notes: [
-      "Lunar-Bloom = Dendro + Hydro. Lauma converts the reaction, Columbina supplies the Hydro and the Lunar Domain — both must Burst every loop.",
-      "Anemo cannot Swirl Dendro: Sucrose Swirls the Hydro instead, and her job here is sharing Elemental Mastery with Nefer.",
-      "Nefer eats the Dendro Cores on the field — do not start her window before the cores exist."
+    { team: ["Nefer", "Lauma", "Columbina", "Kuki Shinobu"], notes: [
+      "Game8's #1 Lunar-Bloom team: Lauma converts Bloom while Columbina supplies Hydro + Lunar Domain — both must Burst every loop.",
+      "Kuki Shinobu provides healing without needing prototype weapons and turns stray cores into Hyperbloom damage.",
+      "Let Dendro Cores spawn before Nefer starts her Charged Attack window."
     ] },
     { team: ["Zibai", "Columbina", "Linnea", "Illuga"], notes: [
       "Lunar-Crystallize needs Hydro on the field: Columbina's Skill and Burst come first, every loop.",
@@ -499,6 +494,105 @@
       "Sucrose Swirls Electro or Hydro right before Flins — her EM share lasts 8s.",
       "Inside his spear form, chain Skill → Burst: the Skill makes the next Burst cheap."
     ] },
+    { team: ["Mavuika", "Citlali", "Bennett", "Xilonen"], notes: [
+      "Game8's #1 Pyro Melt ceiling: Xilonen Skill N×2 → Bennett Burst → Citlali Skill + Burst builds Fighting Spirit and shreds Pyro RES while applying Cryo.",
+      "Burst immediately on Mavuika inside Bennett's circle and spin with Charged Attacks so every Melt lands cleanly."
+    ] },
+    { team: ["Skirk", "Escoffier", "Furina", "Vodyanitsa"], notes: [
+      "Furina first: her Salon lasts 30s, and the healing from Escoffier and Vodyanitsa stacks her Burst's Fanfare DMG bonus.",
+      "Strictly Hydro + Cryo teammates keep Skirk's Death's Crossing / passive bonuses at full power — never swap in Anemo or Pyro here.",
+      "Skirk uses Serpent's Subtlety instead of Energy, so she never waits on Energy Recharge."
+    ] },
+    { team: ["Varka", "Durin", "Nicole", "Prune"], notes: [
+      "Full Hexerei Secret Rite core around 7.3 Phase 2's Varka & Nicole rerun: Durin shreds RES off-field and Prune swirls with Viridescent Venerer.",
+      "Nicole goes right before Varka so her Pyro shield and flat ATK buff cover his entire field window."
+    ] },
+    { team: ["Lohen", "Citlali", "Durin", "Nicole"], notes: [
+      "Durin's off-field Pyro damage feeds Lohen's Triumph stacks rapidly while Nicole shields & buffs ATK.",
+      "Citlali gives Cryo Resonance and RES shred — Burst with Lohen once Triumph is full and weave Normal/Charged hits for Joy."
+    ] },
+
+    /* ---- 19 Budget & F2P-Friendly Comps ---- */
+    { team: ["Traveler (Cryo)", "Beidou", "Alyosha", "Sucrose"], notes: [
+      "Game8's exact F2P Stellar-Conduct lineup (0× pulled 5★): free Cryo Traveler unlocks the Linchpin while Beidou + free 4★ Alyosha power Electro Resonance.",
+      "Cast Beidou's Burst and Alyosha's Burst, Swirl Cryo with Sucrose for Viridescent Venerer shred + EM share, then Normal/Charged Attack on Cryo Traveler."
+    ] },
+    { team: ["Kaeya", "Xiangling", "Amber", "Barbara"], notes: [
+      "Game8's Best F2P Starter Comp (#hm_21, 100% free characters): Amber Skill taunt → Kaeya Burst → Barbara Skill → Xiangling Burst → Amber Burst.",
+      "Stay close to enemies after pressing Kaeya Q and Xiangling Q so Pyronado and Kaeya's icicles hit together, while Barbara keeps everyone healed."
+    ] },
+    { team: ["Collei", "Xingqiu", "Kuki Shinobu", "Yaoyao"], notes: [
+      "Zero-5★ Hyperbloom core: Collei (free from Abyss Floor 4-3) + Yaoyao maintain Dendro Resonance and healing while Xingqiu spawns Dendro Cores.",
+      "Level Kuki Shinobu to 90 with full Elemental Mastery — only her level and EM determine Hyperbloom missile damage."
+    ] },
+    { team: ["Ifa", "Ororon", "Xingqiu", "Fischl"], notes: [
+      "Game8's all-4★ Natlan Taser-Swirl team: set Oz, Ororon Skill/Burst, and Xingqiu Skill/Burst first.",
+      "Hover and shoot with Ifa: his Normal shots fire Xingqiu's rain swords, keep Ororon triggering Electro-Charged, heal the party, and shred RES with Viridescent Venerer."
+    ] },
+    { team: ["Gaming", "Xingqiu", "Rosaria", "Bennett"], notes: [
+      "All-4★ Vape-Melt Plunge carry: drop Xingqiu + Rosaria + Bennett Bursts first so enemies stay Frozen/Cryo-infused.",
+      "Burst with Gaming inside Bennett's circle and chain Skill plunges, catching Man Chai to reset cooldowns."
+    ] },
+    { team: ["Anastasya", "Fischl", "Diona", "Sucrose"], notes: [
+      "Only Anastasya is a 5★: she switches Superconduct into Stellar-Conduct by herself while Fischl keeps permanent Electro on enemies.",
+      "Diona gives Cryo Resonance (+15% CRIT Rate) and sustain (plus +40% Stellar-Conduct DMG at C6 inside her Burst circle). Sucrose swirls Cryo right before Anastasya holds Skill for Blessing of Honor."
+    ] },
+    { team: ["Anastasya", "Danica", "Fischl", "Sucrose"], notes: [
+      "Oz is essential here: Fischl drops Danica's Energy Recharge needs sharply while guaranteeing permanent Electro uptime for Stellar-Conduct.",
+      "Sucrose goes right before Anastasya so her Viridescent Venerer Cryo/Electro shred and EM share cover Honor spear combos.",
+      "Only the two 7.3 banner 5★s are needed — zero extra limited 5★ teammates required."
+    ] },
+    { team: ["Danica", "Traveler (Cryo)", "Fischl", "Sucrose"], notes: [
+      "Only Danica is a pulled 5★ (Cryo Traveler is free). Drop Danica's Anchor + Burst first to convert Superconduct into Stellar-Conduct, shred Cryo & Electro RES, and share ATK.",
+      "Fischl supplies High Voltage Electro resonance particles while Sucrose swirls Cryo before Cryo Traveler (or Cleaner-stance Danica) attacks."
+    ] },
+    { team: ["Mitya", "Valeriy", "Diona", "Fischl"], notes: [
+      "Diona is the only Cryo source: fight inside her Burst field (at C6 it also adds +40% Stellar-Conduct DMG).",
+      "Fischl: summon Oz with the Skill one loop and with the Burst the next, so Electro never drops.",
+      "Only Mitya is a 5★ here. Everyone else is cheap to build, so spend your resin on him first."
+    ] },
+    { team: ["Sandrone", "Fischl", "Alyosha", "Sucrose"], notes: [
+      "Only Sandrone is a 5★: Fischl and free 4★ Alyosha give High Voltage Electro Resonance while Alyosha handles team healing and Stellar buffing.",
+      "Swirl Cryo with Sucrose right before Sandrone begins her Charged Attack chain (prefer shields? Swap Alyosha + Sucrose for Beidou + Diona per Game8)."
+    ] },
+    { team: ["Vesna", "Traveler (Cryo)", "Diona", "Sucrose"], notes: [
+      "Only Vesna is a pulled 5★: Cryo Traveler and Diona give double-Cryo Resonance and steady Cryo aura so every Vesna Swirl becomes Stellar Swirl.",
+      "Sucrose funnels Anemo particles to Vesna and shares EM (upgrade Cryo Traveler to Blessing-of-Love Anastasya or Odette whenever you pull them)."
+    ] },
+    { team: ["Mizuki", "Traveler (Cryo)", "Diona", "Faruzan"], notes: [
+      "Only Mizuki is a 5★: Cryo Traveler + Diona lock Cryo on enemies so Dreamdrifter swirls Cryo nonstop.",
+      "Do not swap in Normal-Attack sub-DPS like Xingqiu or Beidou — Mizuki floats instead of Normal Attacking."
+    ] },
+    { team: ["Skirk", "Xingqiu", "Rosaria", "Dahlia"], notes: [
+      "Game8's exact F2P Skirk Freeze comp: pure Hydro + Cryo preserves all of Skirk's passive stacks without needing Escoffier or Furina.",
+      "Cast Xingqiu E Q → Rosaria E Q (CRIT Rate share) → Dahlia E Q (shield + ATK Speed) right before Skirk's Seven-Phase Flash."
+    ] },
+    { team: ["Mavuika", "Ororon", "Chevreuse", "Bennett"], notes: [
+      "Game8's #1 4★-support Mavuika team: Ororon supplies Nightsoul points cleanly to charge Mavuika's Burst every rotation.",
+      "Keep the party pure Pyro + Electro so Chevreuse's 40% Pyro/Electro RES shred stays active, then Burst inside Bennett's circle."
+    ] },
+    { team: ["Varka", "Fischl", "Bennett", "Prune"], notes: [
+      "Only Varka is a 5★: Varka, Fischl, and Prune give you 3 Hexerei characters so Secret Rite bonuses stay active.",
+      "Cast Bennett's Burst, then Swirl Electro/Pyro with Prune (VV shred + Anemo Resonance) right before Varka swings inside Bennett's circle."
+    ] },
+    { team: ["Nefer", "Aino", "Yaoyao", "Sucrose"], notes: [
+      "Only Nefer is a 5★: free 4★ Aino turns on Ascendant Gleam (Moonsign Lv.2) with Nefer and spawns Dendro Cores alongside Yaoyao's heals.",
+      "Sucrose Swirls Hydro for EM sharing right before Nefer fires her Seeds of Deceit Charged Attacks (upgrade Aino to Columbina if owned)."
+    ] },
+    { team: ["Zibai", "Illuga", "Aino", "Jahoda"], notes: [
+      "Only Zibai is a 5★: all four teammates carry Moonsign so Ascendant Gleam is guaranteed alongside Geo Resonance.",
+      "Free 4★ Aino applies Hydro for Lunar-Crystallize, Jahoda heals, and Illuga stacks EM to buff Zibai's hits (upgrade Aino to Columbina if owned)."
+    ] },
+    { team: ["Flins", "Beidou", "Aino", "Jahoda"], notes: [
+      "Only Flins is a 5★: Aino and Jahoda supply Hydro, healing, VV Electro shred, and Ascendant Gleam without needing Columbina.",
+      "Cast Beidou's Burst before Flins takes the field — his Normal Attacks trigger Beidou's lightning plus shield protection (upgrade Beidou/Aino to Ineffa/Columbina later)."
+    ] },
+    { team: ["Flins", "Ororon", "Xingqiu", "Sucrose"], notes: [
+      "Game8's exact F2P Flins comp (301819): Ororon + Xingqiu maintain permanent Electro-Charged and battery Flins' Burst without Ineffa or Columbina.",
+      "Swirl Electro/Hydro on Sucrose right before Flins enters spear stance so her 8s EM buff covers his Spearstorm bursts."
+    ] },
+
+    /* ---- 3 Starters ---- */
     { team: ["Xiangling", "Xingqiu", "Bennett", "Sucrose"], notes: [
       "The whole trick: Bennett's circle, then Sucrose's Swirl, then Xiangling's Burst inside the circle. Pyronado keeps both buffs for its full 10 seconds.",
       "After that, stay on Sucrose and Normal Attack: that is what fires Xingqiu's rain swords and makes Pyronado Vaporize.",

@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Irminsul Forge">
-<link rel="stylesheet" href="app.css?v=20261216">
+<link rel="stylesheet" href="app.css?v=20261218">
 </head>
 <body>
 
@@ -75,8 +75,17 @@
   </section>
 
   <section class="panel">
-    <div class="panelhead"><h2>Or start from a tested 7.3 lineup</h2></div>
-    <div class="presets" id="presets"></div>
+    <div class="panelhead">
+      <h2>Or start from a tested 7.3 / Game8 lineup</h2>
+      <div class="chips" id="presetChips" role="group" aria-label="Filter lineups"></div>
+    </div>
+    <div id="mainPresetsWrap">
+      <div class="presets" id="presets"></div>
+    </div>
+    <div id="budgetPresetsWrap" hidden>
+      <div class="eyebrow" style="margin:18px 0 9px;color:var(--ice)">Budget &amp; F2P-friendly teams (0–2 limited 5★ · 4★ / free cores)</div>
+      <div class="presets" id="budgetPresets"></div>
+    </div>
     <div id="startersWrap" hidden>
       <div class="eyebrow" style="margin:16px 0 9px">Just started playing? Learn rotations on one of these</div>
       <div class="presets" id="starters"></div>
@@ -134,11 +143,11 @@
   </div>
 </div>
 
-<script defer src="data.js?v=20261216"></script>
-<script defer src="img.js?v=20261216"></script>
-<script defer src="forge-core.js?v=20261216"></script>
-<script defer src="guide.js?v=20261216"></script>
-<script defer src="app.js?v=20261216"></script>
-<script defer src="page-builder.js?v=20261216"></script>
+<script defer src="data.js?v=20261218"></script>
+<script defer src="img.js?v=20261218"></script>
+<script defer src="forge-core.js?v=20261218"></script>
+<script defer src="guide.js?v=20261218"></script>
+<script defer src="app.js?v=20261218"></script>
+<script defer src="page-builder.js?v=20261218"></script>
 </body>
 </html>

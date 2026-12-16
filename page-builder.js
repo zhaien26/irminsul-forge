@@ -10,7 +10,7 @@
   var esc = UI.esc;
   var SLOTS = 4;
   var PRESETS = (D.presets || []).concat(G ? G.STARTERS : []);
-  var st = { team: [null, null, null, null], active: 0, pq: "", pEl: "all" };
+  var st = { team: [null, null, null, null], active: 0, pq: "", pEl: "all", pGroup: "all" };
   var _pickNodes = Object.create(null);
   var _pickEmpty = null;
 
@@ -23,8 +23,26 @@
   })();
 
   var LINE = { dps: "Damage", sub: "Sub-DPS", support: "Support", sustain: "Sustain" };
+  var BUFFER_EXTRA = {
+    "Danica": 1, "Valeriy": 1, "Alyosha": 1, "Bennett": 1, "Citlali": 1, "Xilonen": 1,
+    "Vodyanitsa": 1, "Escoffier": 1, "Furina": 1, "Odette": 1, "Lauma": 1, "Columbina": 1,
+    "Linnea": 1, "Rosaria": 1, "Dahlia": 1, "Diona": 1, "Yaoyao": 1, "Barbara": 1
+  };
   function tags(n) { return (F.byName(n) || {}).tags || []; }
   function has(tag) { return st.team.filter(Boolean).some(function (n) { return tags(n).indexOf(tag) >= 0; }); }
+  function hasSupportRole(team) {
+    return team.some(function (n) {
+      var c = F.byName(n), t = c.tags || [];
+      return c.cat === "support" || BUFFER_EXTRA[n] || t.indexOf("stellarSupport") >= 0 ||
+        t.indexOf("universal") >= 0 || t.indexOf("anemoSupport") >= 0 || t.indexOf("lunarAll") >= 0 || t.indexOf("overload") >= 0;
+    });
+  }
+  function hasSustainRole(team) {
+    return team.some(function (n) {
+      var c = F.byName(n), t = c.tags || [];
+      return c.cat === "sustain" || n === "Nicole" || t.indexOf("shield") >= 0;
+    });
+  }
   function els() {
     var o = {};
     st.team.filter(Boolean).forEach(function (n) { var e = F.byName(n).e; o[e] = (o[e] || 0) + 1; });
@@ -62,15 +80,23 @@
     var e = els();
     var res = Object.keys(e).filter(function (k) { return e[k] >= 2; });
     var linch = has("linchpin"), sc = e.Cryo && e.Electro && linch;
-    var lunar = (has("lunarAll") || team.indexOf("Columbina") >= 0) && (has("lunarBloom") || has("lunarCharged") || has("lunarCrystallize"));
+    var sw = e.Anemo && e.Cryo && (has("swirl") || linch);
+    var hexCount = team.filter(function (n) { return tags(n).indexOf("hex") >= 0; }).length;
+    var hasColumbina = (has("lunarAll") || team.indexOf("Columbina") >= 0);
+    var ascGleam = team.filter(function (n) { return tags(n).indexOf("moonsign") >= 0; }).length >= 2;
+    var hasLunarReact = (has("lunarBloom") || has("lunarCharged") || has("lunarCrystallize"));
+    var lunar = hasColumbina && hasLunarReact;
+    var lunarBudget = !lunar && ascGleam && hasLunarReact;
     var cats = team.map(function (n) { return F.byName(n).cat; });
-    var completeRoles = (cats.indexOf("dps") >= 0 || cats.indexOf("sub") >= 0) && cats.indexOf("sustain") >= 0 && cats.indexOf("support") >= 0;
+    var completeRoles = (cats.indexOf("dps") >= 0 || cats.indexOf("sub") >= 0) && hasSustainRole(team) && hasSupportRole(team);
 
     box.innerHTML =
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">' +
       '<span class="badge ' + (res.length ? "ice" : "") + '">' + (res.length ? esc(res.map(function (k) { return (D.resonance[k] || [k])[0]; }).join(" + ")) : "No resonance") + "</span>" +
       (sc ? '<span class="badge good">✦ Stellar-Conduct ON</span>' : (e.Cryo && e.Electro ? '<span class="badge bad">No Linchpin</span>' : "")) +
-      (lunar ? '<span class="badge gold">☾ Lunar Engine ON</span>' : "") +
+      (sw && has("swirl") ? '<span class="badge good">✦ Stellar Swirl ON</span>' : "") +
+      (lunar ? '<span class="badge gold">☾ Lunar Engine ON</span>' : (lunarBudget ? '<span class="badge ice">☾ Ascendant Gleam</span>' : "")) +
+      (hexCount >= 2 ? '<span class="badge gold">✦ Hexerei Rite</span>' : "") +
       '<span class="badge ' + (completeRoles ? "good" : "warn") + '">' + (completeRoles ? "Roles Covered" : "Missing Role") + "</span>" +
       "</div>" +
       '<div style="display:flex;gap:8px;align-items:center">' + UI.avatarStack(team, 30) +
@@ -132,25 +158,36 @@
 
     var linch = has("linchpin"), cryo = e.Cryo, electro = e.Electro, anemo = e.Anemo;
     var sc = cryo && electro && linch;
-    var sw = anemo && cryo && (linch || has("swirlEnabler"));
-    var lunar = (has("lunarAll") || team.indexOf("Columbina") >= 0);
+    var sw = anemo && cryo && (has("swirl") || linch);
+    var hexCount = team.filter(function (n) { return tags(n).indexOf("hex") >= 0; }).length;
+    var hasColumbina = (has("lunarAll") || team.indexOf("Columbina") >= 0);
+    var ascGleam = team.filter(function (n) { return tags(n).indexOf("moonsign") >= 0; }).length >= 2;
+    var hasLunarReact = (has("lunarBloom") || has("lunarCharged") || has("lunarCrystallize"));
+    var lunar = hasColumbina && hasLunarReact;
     var lunarLine = ["lunarBloom: Bloom", "lunarCharged: Charged", "lunarCrystallize: Crystallize"]
       .filter(function (k) { return has(k.split(":")[0]); }).map(function (k) { return k.split(":")[1]; });
     out.push(["Stellar engine",
       sc ? "<b class=\"good\">on</b> — " + (linch ? "a Linchpin (" + esc(team.filter(function (n) { return tags(n).indexOf("linchpin") >= 0; }).join(", ")) + ") is on the team" : "") + ", so Cryo + Electro becomes Stellar-Conduct."
         : (cryo && electro ? '<b class="bad">off</b> — you have Cryo and Electro but no <b>Stellar Linchpin</b> (Anastasya, Danica, Sandrone, Odette, Mitya, Cryo Traveler). You will only get plain Superconduct.'
           : '<span class="dim">no Cryo + Electro pair, so nothing to convert</span>'), sc ? "good" : (cryo && electro ? "bad" : "")]);
-    out.push(["Stellar Swirl", sw ? '<b class="good">available</b> — Anemo + Cryo with an enabler; keep a Polestar Field up for the buff.'
-      : '<span class="dim">needs Anemo + Cryo and a Linchpin / swirl enabler</span>', sw ? "good" : ""]);
+    out.push(["Stellar Swirl", sw ? '<b class="good">available</b> — Anemo + Cryo with ' + (has("swirl") ? "a Stellar Swirl carry (Vesna / Mizuki)" : "a Cryo Linchpin") + '; keep Cryo on enemies continuously.'
+      : '<span class="dim">needs Anemo + Cryo and Vesna / Mizuki or a Linchpin</span>', sw ? "good" : ""]);
     out.push(["Lunar reactions", lunarLine.length
-      ? (lunar ? "<b class=\"good\">" + esc(lunarLine.join(" + ")) + " with Columbina enabling</b>" : "<b class=\"warn\">" + esc(lunarLine.join(" + ")) + '</b> — enablers are here but <b>Columbina</b> is not, so these stay plain reactions')
-      : '<span class="dim">none in this lineup</span>', lunarLine.length && lunar ? "good" : ""]);
+      ? (lunar ? "<b class=\"good\">" + esc(lunarLine.join(" + ")) + " with Columbina enabling</b>"
+        : (ascGleam ? "<b class=\"good\">" + esc(lunarLine.join(" + ")) + ' via Ascendant Gleam</b> — budget Moonsign core active (add <b>Columbina</b> later for full amplification)'
+          : "<b class=\"warn\">" + esc(lunarLine.join(" + ")) + '</b> — add <b>Columbina</b> or a second <b>Moonsign</b> teammate (such as free 4★ <b>Aino</b>) for Ascendant Gleam'))
+      : '<span class="dim">none in this lineup</span>', lunarLine.length && (lunar || ascGleam) ? "good" : ""]);
+    if (hexCount > 0) {
+      out.push(["Hexerei Rite", hexCount >= 2
+        ? '<b class="good">active (' + hexCount + ' Hexerei)</b> — Secret Rite buffs are online.'
+        : '<span class="warn">needs 1 more Hexerei teammate (Varka, Durin, Nicole, Lohen, Prune, Fischl, Venti, Sucrose, Mona, Albedo)</span>', hexCount >= 2 ? "good" : ""]);
+    }
 
     var cats = team.map(function (n) { return F.byName(n).cat; });
     var gaps = [];
     if (cats.indexOf("dps") < 0 && cats.indexOf("sub") < 0) gaps.push("nobody carries damage");
-    if (cats.indexOf("sustain") < 0) gaps.push("no healer or shielder");
-    if (cats.indexOf("support") < 0) gaps.push("no buffer / debuffer");
+    if (!hasSustainRole(team)) gaps.push("no healer or shielder");
+    if (!hasSupportRole(team)) gaps.push("no buffer / debuffer");
     var focus = F.byName(st.team[st.active]);
     var suggestions = gaps.length && focus && focus.build
       ? (focus.build.budget || []).map(function (p) { return p[0]; }).filter(function (x) { return team.indexOf(x) < 0; }).slice(0, 3)
@@ -172,14 +209,53 @@
       '<button class="btn sm gold" data-act="trackteam">✓ Track all ' + team.length + "</button></div>";
   }
 
+  function matchPreset(p) {
+    if (st.pGroup === "all") return true;
+    if (st.pGroup === "f2p") return !!(p.cost && p.cost.indexOf("0×") === 0) || !!p.starter;
+    return p.group === st.pGroup;
+  }
   function renderPresets() {
-    var main = [], starters = [];
+    var chipsBox = UI.$("#presetChips");
+    if (chipsBox) {
+      var counts = {
+        all: PRESETS.length,
+        f2p: PRESETS.filter(function (p) { return (p.cost && p.cost.indexOf("0×") === 0) || p.starter; }).length,
+        stellar: PRESETS.filter(function (p) { return p.group === "stellar"; }).length,
+        lunar: PRESETS.filter(function (p) { return p.group === "lunar"; }).length,
+        meta: PRESETS.filter(function (p) { return p.group === "meta"; }).length
+      };
+      var defs = [
+        ["all", "All (" + counts.all + ")"],
+        ["f2p", "0× 5★ F2P (" + counts.f2p + ")"],
+        ["stellar", "Stellar (" + counts.stellar + ")"],
+        ["lunar", "Lunar (" + counts.lunar + ")"],
+        ["meta", "Hexerei & Classic (" + counts.meta + ")"]
+      ];
+      chipsBox.innerHTML = defs.map(function (d) {
+        return '<button class="chip" data-pg="' + d[0] + '" aria-pressed="' + (st.pGroup === d[0]) + '">' + esc(d[1]) + "</button>";
+      }).join("");
+    }
+    var main = [], budget = [], starters = [];
     PRESETS.forEach(function (p, i) {
-      (p.starter ? starters : main).push('<button class="preset' + (p.starter ? " starter" : "") + '" data-act="preset" data-i="' + i + '"><b>' + esc(p.name) + "</b>" +
+      if (!matchPreset(p)) return;
+      var cls = "preset" + (p.starter ? " starter" : p.budget ? " budget" : "");
+      var badge = p.cost
+        ? '<span class="badge ' + (p.cost.indexOf("0×") === 0 ? "good" : "ice") + '" style="font-size:10px;padding:2px 6px">' + esc(p.cost) + "</span>"
+        : (p.tier ? '<span class="badge ' + (p.tier.indexOf("SS") === 0 || p.tier.indexOf("7.3") === 0 ? "gold" : "ice") + '" style="font-size:10px;padding:2px 6px">' + esc(p.tier) + "</span>" : "");
+      var html = '<button class="' + cls + '" data-act="preset" data-i="' + i + '">' +
+        '<div class="preset-head"><b>' + esc(p.name) + "</b>" + badge + "</div>" +
         UI.avatarStack(p.team, 30) +
-        "<p>" + esc(p.why) + "</p></button>");
+        "<p>" + esc(p.why) + "</p></button>";
+      if (p.starter) starters.push(html);
+      else if (p.budget) budget.push(html);
+      else main.push(html);
     });
+    var mWrap = UI.$("#mainPresetsWrap");
     UI.$("#presets").innerHTML = main.join("");
+    if (mWrap) mWrap.hidden = !main.length;
+    var bBox = UI.$("#budgetPresets"), bWrap = UI.$("#budgetPresetsWrap");
+    if (bBox) bBox.innerHTML = budget.join("");
+    if (bWrap) bWrap.hidden = !budget.length;
     var box = UI.$("#starters"), wrap = UI.$("#startersWrap");
     if (box) box.innerHTML = starters.join("");
     if (wrap) wrap.hidden = !starters.length;
@@ -313,6 +389,8 @@
 
   /* ---------- events ---------- */
   document.addEventListener("click", function (ev) {
+    var pg = ev.target.closest("[data-pg]");
+    if (pg) { st.pGroup = pg.getAttribute("data-pg"); renderPresets(); return; }
     var pel = ev.target.closest("[data-pel]");
     if (pel) { st.pEl = pel.getAttribute("data-pel"); renderPick(); return; }
     var b = ev.target.closest("[data-act]");

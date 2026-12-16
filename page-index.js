@@ -272,10 +272,10 @@
   /* ---------- patch brief ---------- */
   var BRIEF = [
     { h: "The engines 7.3 is built around", ul: [
-      "<b>Stellar-Conduct</b> (Cryo + Electro) turns Superconduct into Stellar-Conduct with a <b>Stellar Linchpin</b>: <b>Anastasya (The Tsaritsa)</b>, <b>Danica</b>, Sandrone, Odette, Mitya, or Cryo Traveler.",
-      "<b>Stellar Swirl</b> (Cryo + Anemo) pairs Anastasya &amp; Odette with Vesna for AoE Cryo bursts and Stellar Glimmer amplification.",
+      "<b>Stellar-Conduct</b> (Cryo + Electro) turns Superconduct into Stellar-Conduct with a <b>Stellar Linchpin</b>: <b>Anastasya (The Tsaritsa)</b>, <b>Danica</b>, Sandrone, Odette, Mitya, or Cryo Traveler (Game8 SS Tier).",
+      "<b>Top flagship comps</b>: <b>Anastasya / Odette / Danica / Alyosha</b> (On-Field Tsaritsa), <b>Mitya / Anastasya / Odette / Valeriy</b>, <b>Sandrone / Yae Miko / Qiqi / Nicole</b>, and <b>Varka / Durin / Nicole / Prune</b>.",
+      "<b>Top F2P / 0× 5★ comps</b>: <b>Cryo Traveler / Beidou / Alyosha / Sucrose</b>, <b>Skirk / Xingqiu / Rosaria / Dahlia</b>, <b>Flins / Ororon / Xingqiu / Sucrose</b>, and <b>Kaeya / Xiangling / Amber / Barbara</b>.",
       "<b>Dual-form Tsaritsa</b>: Hold Skill (Blessing of Honor) switches to her on-field Blessed Spear chain; Tap Skill (Blessing of Love) leaves Palestar Crown off-field.",
-      "<b>Head Maid Danica</b> converts Superconduct cleanly, shreds Cryo/Electro RES, generates a Shield, and buffs party ATK toward 4,000 ATK.",
       "Rule of thumb: Stellar and Lunar damage ignore elemental DMG% goblets. Build ATK%, EM, or DEF% goblets instead."
     ] },
     { h: "Banners and new kits", ul: [
